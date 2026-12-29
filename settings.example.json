@@ -1,0 +1,66 @@
+{
+  "env": {
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/protege_memoria.py", "timeout": 30 },
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/lee_entero.py", "timeout": 15 }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/protege_memoria.py", "timeout": 30 },
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/sin_marca_commit.py", "timeout": 10 },
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/avisa_sombra_python.py", "timeout": 10 }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/repetidos.py", "timeout": 10 }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/limita_agentes.py", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/apunta_escritura.py", "timeout": 15 }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/apunta_fallos.py", "timeout": 10 }
+        ]
+      }
+    ],
+    "ConfigChange": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/avisa_config.py", "timeout": 10 }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          { "type": "command", "command": "python -P /path/to/claude-code-guardrails/sin_nadie_delante.py", "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}
